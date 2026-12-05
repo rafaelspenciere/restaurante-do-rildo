@@ -424,3 +424,81 @@ footer .copyright {
     }
 
 }
+
+
+/* AJUSTES PARA CELULARES */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        min-height: auto;
+        padding: 10px 15px 15px;
+        gap: 12px;
+    }
+
+    .logo img {
+        width: 155px;
+        height: 65px;
+    }
+
+    nav {
+        gap: 18px;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .btn-cadastro {
+        padding: 10px 22px;
+    }
+
+    .banner {
+        padding: 30px 22px;
+        gap: 20px;
+    }
+
+    .banner h1 {
+        font-size: 34px;
+        margin: 14px 0;
+    }
+
+    .banner-texto p {
+        font-size: 15px;
+    }
+
+    .mascote img {
+        max-height: 165px;
+    }
+
+    .banner-imagens {
+        gap: 12px;
+    }
+
+    .comida {
+        height: 145px;
+    }
+
+    .comida span {
+        font-size: 13px;
+    }
+
+    .beneficios {
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .beneficio {
+        justify-content: flex-start;
+        padding: 18px;
+    }
+
+    .cardapio {
+        padding: 25px 20px 45px;
+    }
+
+    .produto img {
+        height: 210px;
+    }
+}
