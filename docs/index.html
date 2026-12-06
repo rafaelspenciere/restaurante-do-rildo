@@ -1,279 +1,31 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Lanchonete e Restaurante do Rildo</title>
-
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#a9271d">
+  <meta name="description" content="Peça online na Lanchonete e Restaurante do Rildo. Consulte o cardápio e acompanhe seu pedido.">
+  <title>Restaurante do Rildo | Peça online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script defer src="js/script.js"></script>
 </head>
-
 <body>
-
-    <!-- CABEÇALHO -->
-    <header class="navbar">
-
-        <a href="index.html" class="logo">
-            <img src="assets/logo.png" alt="Restaurante do Rildo">
-        </a>
-
-        <nav>
-            <a href="index.html">Início</a>
-            <a href="#cardapio">Cardápio</a>
-            <a href="#sobre">Sobre</a>
-            <a href="login.html">Entrar</a>
-        </nav>
-
-        <a href="cadastro.html" class="btn-cadastro">
-            Cadastrar
-        </a>
-
-    </header>
-
-
-    <!-- BANNER PRINCIPAL -->
-    <main>
-
-        <section class="banner">
-
-            <div class="banner-texto">
-
-                <span class="subtitulo">SEJA BEM-VINDO!</span>
-
-                <h1>
-                    Lanchonete e Restaurante
-                    <span>do Rildo</span>
-                </h1>
-
-                <p>
-                    Lanches, refeições e muito mais.
-                    Qualidade e sabor em cada pedido!
-                </p>
-
-                <a href="#cardapio" class="btn-principal">
-                    🍴 Ver cardápio
-                </a>
-
-            </div>
-
-            <div class="banner-imagens">
-
-                <div class="mascote">
-                    <img src="assets/logo.png" alt="Mascote do Rildo">
-                </div>
-
-                <div class="banner-comidas">
-
-                    <div class="comida">
-                        <img
-                            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
-                            alt="Hambúrguer artesanal">
-
-                        <span>🍔 Lanches</span>
-                    </div>
-
-                    <div class="comida">
-                        <img
-                            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"
-                            alt="Refeição servida">
-
-                        <span>🍛 Almoço</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- BENEFÍCIOS -->
-        <section class="beneficios" id="sobre">
-
-            <div class="beneficio">
-                <span>🛵</span>
-                <div>
-                    <h3>Delivery</h3>
-                    <p>Receba seu pedido em casa.</p>
-                </div>
-            </div>
-
-            <div class="beneficio">
-                <span>🥡</span>
-                <div>
-                    <h3>Retirada</h3>
-                    <p>Peça e retire no local.</p>
-                </div>
-            </div>
-
-            <div class="beneficio">
-                <span>💳</span>
-                <div>
-                    <h3>Pagamento seguro</h3>
-                    <p>PIX e cartão.</p>
-                </div>
-            </div>
-
-        </section>
-
-
-        <!-- CARDÁPIO -->
-        <section class="cardapio" id="cardapio">
-
-            <div class="titulo-secao">
-                <span></span>
-
-                <div>
-                    <h2>Nosso cardápio</h2>
-                    <p>Escolha o que você está com vontade de comer!</p>
-                </div>
-            </div>
-
-
-            <!-- CATEGORIA PRATO FEITO -->
-            <div class="categoria">
-
-                <div class="categoria-titulo">
-                    <h3>🍛 Prato feito</h3>
-                    <p>Refeições preparadas com muito sabor.</p>
-                </div>
-
-                <div class="produtos">
-
-                    <article class="produto">
-                        <img
-                            src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600"
-                            alt="Prato de comida">
-
-                        <div class="produto-info">
-                            <h4>Prato feito do dia</h4>
-                            <p>Uma refeição completa e saborosa.</p>
-                            <strong>Preço a confirmar</strong>
-                        </div>
-                    </article>
-
-                </div>
-
-            </div>
-
-
-            <!-- CATEGORIA MARMITEX -->
-            <div class="categoria">
-
-                <div class="categoria-titulo">
-                    <h3>🥡 Marmitex</h3>
-                    <p>Seu almoço pronto para levar.</p>
-                </div>
-
-                <div class="produtos">
-
-                    <article class="produto">
-                        <img
-                            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600"
-                            alt="Refeição em marmita">
-
-                        <div class="produto-info">
-                            <h4>Marmitex do dia</h4>
-                            <p>Praticidade e sabor para seu almoço.</p>
-                            <strong>Preço a confirmar</strong>
-                        </div>
-                    </article>
-
-                </div>
-
-            </div>
-
-
-            <!-- CATEGORIA SELF-SERVICE -->
-            <div class="categoria">
-
-                <div class="categoria-titulo">
-                    <h3>🍽️ Self-service</h3>
-                    <p>Uma variedade de opções para sua refeição.</p>
-                </div>
-
-                <div class="produtos">
-
-                    <article class="produto">
-                        <img
-                            src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600"
-                            alt="Comida servida">
-
-                        <div class="produto-info">
-                            <h4>Self-service</h4>
-                            <p>Monte sua refeição com suas opções favoritas.</p>
-                            <strong>Preço a confirmar</strong>
-                        </div>
-                    </article>
-
-                </div>
-
-            </div>
-
-
-            <!-- CATEGORIA LANCHES -->
-            <div class="categoria">
-
-                <div class="categoria-titulo">
-                    <h3>🍔 Lanches e hambúrgueres</h3>
-                    <p>Para matar sua fome a qualquer hora.</p>
-                </div>
-
-                <div class="produtos">
-
-                    <article class="produto">
-                        <img
-                            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
-                            alt="Hambúrguer">
-
-                        <div class="produto-info">
-                            <h4>Hambúrguer especial</h4>
-                            <p>Um delicioso lanche para você.</p>
-                            <strong>Preço a confirmar</strong>
-                        </div>
-                    </article>
-
-                    <article class="produto">
-                        <img
-                            src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600"
-                            alt="Batata frita">
-
-                        <div class="produto-info">
-                            <h4>Batata frita</h4>
-                            <p>Uma porção crocante e saborosa.</p>
-                            <strong>Preço a confirmar</strong>
-                        </div>
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- RODAPÉ -->
-    <footer>
-
-        <img src="assets/logo.png" alt="Logo do Rildo">
-
-        <p>Lanchonete e Restaurante do Rildo</p>
-
-        <span>Qualidade e sabor em cada pedido!</span>
-
-        <p class="copyright">
-            © 2026 Restaurante do Rildo. Todos os direitos reservados.
-        </p>
-
-    </footer>
-
-
-    <script src="js/script.js"></script>
-
-</body>
-</html>
+  <div class="topline">🍔 Sabor de verdade, feito com carinho. Peça sem sair de casa.</div>
+  <header class="site-header">
+    <a class="brand" href="#inicio"><img src="assets/logo.png" alt="" onerror="this.style.display='none'"><span>Rildo<span class="brand-dot">.</span><small>LANCHONETE & RESTAURANTE</small></span></a>
+    <nav class="desktop-nav"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#como-funciona">Como pedir</a></nav>
+    <div class="header-actions"><button class="btn btn-ghost" id="accountBtn">Entrar</button><button class="cart-trigger" id="cartBtn" aria-label="Abrir carrinho"><span>🛒</span><b>Carrinho</b><i id="cartCount">0</i></button></div>
+  </header>
+  <main>
+    <section class="hero" id="inicio"><div class="hero-copy"><span class="eyebrow"><i></i> SEU PEDIDO, DO SEU JEITO</span><h1>A fome bateu?<br><em>A gente resolve.</em></h1><p>Comida gostosa, lanche caprichado e aquele sabor que dá vontade de repetir. Escolha seus favoritos e peça agora.</p><div class="hero-actions"><a class="btn btn-primary" href="#cardapio">Ver cardápio <span>→</span></a><span class="hero-note">Pedido fácil • Pagamento seguro</span></div><div class="hero-proof"><span>★ ★ ★ ★ ★</span><small>Feito com cuidado em cada pedido</small></div></div>
+      <div class="hero-visual"><div class="hero-orbit"></div><img class="hero-food" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000&auto=format&fit=crop&q=85" alt="Hambúrguer artesanal com queijo e salada"><div class="floating-card"><span>🔥</span><div><b>Feito na hora</b><small>Sabor que conquista</small></div></div><div class="hero-stamp">BOM<br>DEMAIS!</div></div>
+    </section>
+    <section class="benefit-strip" id="como-funciona"><div><span>🛵</span><p><b>Peça online</b><small>Sem complicação</small></p></div><div><span>💳</span><p><b>Pagamento seguro</b><small>Pix e cartão</small></p></div><div><span>📍</span><p><b>Acompanhe</b><small>Veja cada etapa</small></p></div></section>
+    <section class="menu-section" id="cardapio"><div class="section-heading"><div><span class="eyebrow">ESCOLHA SEU FAVORITO</span><h2>Nosso cardápio<span>.</span></h2><p>Preparado para deixar seu dia mais gostoso.</p></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar no cardápio..."></label></div><div class="category-tabs" id="categoryTabs"><button class="active" data-category="all">Tudo</button></div><div class="product-grid" id="productGrid"><div class="loading-state"><span class="spinner"></span><p>Carregando nosso cardápio...</p></div></div></section>
+    <section class="order-banner"><div><span class="eyebrow">FÁCIL E RÁPIDO</span><h2>Seu próximo pedido<br>está a poucos cliques.</h2><p>Monte seu carrinho, escolha como pagar e acompanhe tudo pelo site.</p><a href="#cardapio" class="btn btn-light">Escolher meu pedido →</a></div><div class="banner-emoji">🍟</div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#inicio"><span>Rildo<span class="brand-dot">.</span><small>LANCHONETE & RESTAURANTE</small></span></a><p>Qualidade e sabor em cada pedido.</p><small>© 2026 Lanchonete e Restaurante do Rildo.</small><a class="staff-link" href="painel.html">Área restrita</a></footer>
+  <div class="overlay" id="cartOverlay"></div><aside class="cart-drawer" id="cartDrawer" aria-label="Carrinho de compras"><div class="drawer-head"><div><span class="eyebrow">SEU PEDIDO</span><h2>Meu carrinho</h2></div><button class="icon-btn" id="closeCart" aria-label="Fechar">×</button></div><div class="cart-items" id="cartItems"><div class="empty-cart">🛍️<b>Seu carrinho está vazio</b><small>Adicione algo delicioso do cardápio.</small></div></div><div class="cart-footer"><div class="cart-total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div><button class="btn btn-primary btn-wide" id="checkoutBtn">Continuar para pagamento <span>→</span></button><small class="secure-note">🔒 Você precisará entrar na sua conta para concluir.</small></div></aside>
+  <div class="modal-backdrop" id="authModal"><section class="auth-card"><button class="icon-btn modal-close" id="closeAuth" aria-label="Fechar">×</button><div class="auth-mark">R<span>.</span></div><span class="eyebrow">BEM-VINDO AO RILDO</span><h2 id="authTitle">Entre na sua conta</h2><p id="authDescription">Acesse sua conta para finalizar e acompanhar seus pedidos.</p><form id="authForm"><div class="field" id="nameField" hidden><label for="authName">Nome completo</label><input id="authName" autocomplete="name" placeholder="Como podemos te chamar?"></div><div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" required placeholder="seuemail@exemplo.com"></div><div class="field"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres"></div><div class="field" id="phoneField" hidden><label for="authPhone">Telefone</label><input id="authPhone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div><button class="btn btn-primary btn-wide" id="authSubmit" type="submit">Entrar</button></form><p class="auth-switch" id="authSwitch">Ainda não tem conta? <button type="button" id="toggleAuth">Cadastre-se</button></p><p class="form-message" id="authMessage" role="status"></p></section></div>
+  <div class="modal-backdrop" id="checkoutModal"><section class="auth-card checkout-card"><button class="icon-btn modal-close" id="closeCheckout" aria-label="Fechar">×</button><span class="eyebrow">QUASE LÁ</span><h2>Como deseja receber?</h2><p>Confira os dados para enviar seu pedido.</p><form id="checkoutForm"><div class="field"><label>Tipo de pedido</label><div class="choice-row"><label><input type="radio" name="orderType" value="delivery" checked> Entrega</label><label><input type="radio" name="orderType" value="pickup"> Retirada</label></div></div><div class="field" id="addressField"><label for="deliveryAddress">Endereço completo</label><textarea id="deliveryAddress" rows="2" placeholder="Rua, número, bairro e referência"></textarea></div><div class="field"><label for="orderNotes">Observações (opcional)</label><textarea id="orderNotes" rows="2" placeholder="Alguma orientação para o pedido?"></textarea></div><div class="field"><label>Forma de pagamento</label><div class="choice-row"><label><input type="radio" name="paymentMethod" value="pix" checked> Pix</label><label><input type="radio" name="paymentMethod" value="card"> Cartão</label></div></div><div class="checkout-total"><span>Total do pedido</span><b id="checkoutTotal">R$ 0,00</b></div><button class="btn btn-primary btn-wide" type="submit" id="placeOrderBtn">Confirmar pedido e pagar →</button></form><p class="form-message" id="checkoutMessage" role="status"></p></section></div>
+  <div class="toast" id="toast" role="status"></div>
+</body></html>
