@@ -1,0 +1,10 @@
+project_id = "gqkkcnouhzhktdsonecg"
+
+[functions.create-order]
+verify_jwt = true
+
+[functions.manage-staff]
+verify_jwt = true
+
+[functions.mercadopago-webhook]
+verify_jwt = false
