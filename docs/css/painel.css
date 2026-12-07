@@ -15,3 +15,4 @@
 .staff-order:hover{transform:translateY(-2px);box-shadow:0 13px 30px rgba(53,30,18,.075)}
 .product-form,.inline-form{box-shadow:0 7px 24px rgba(53,30,18,.035)}
 @media(min-width:1000px){.portal-main{padding:0 34px}}
+.history-filters{display:flex;gap:10px;margin:0 0 16px}.history-filters input,.history-filters select{min-width:0;border:1px solid #e8ded5;border-radius:8px;padding:11px 13px;background:#fff;font:inherit;font-size:11px}.history-filters input{flex:1}.history-filters select{width:210px}@media(max-width:560px){.history-filters{flex-direction:column}.history-filters select{width:100%}.portal-header .header-actions{gap:5px}.portal-header .header-actions .btn{padding:9px 10px;font-size:10px}}
