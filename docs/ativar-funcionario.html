@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211d1a"><title>Ativar acesso | Restaurante do Rildo</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/painel.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script defer src="js/ativar-funcionario.js?v=20261208-1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/visual-refresh.css?v=20261207-1">
+</head>
+<body class="portal-body">
+<header class="portal-header"><a class="brand" href="index.html"><span>Rildo<span class="brand-dot">.</span><small>ÁREA DA EQUIPE</small></span></a></header>
+<main class="portal-main">
+<section class="portal-card auth-card" style="max-width:460px;margin:65px auto">
+<span class="eyebrow">BEM-VINDA À EQUIPE</span>
+<h1>Ative seu acesso</h1>
+<p id="activationIntro">Defina uma senha para acessar o painel de funcionários.</p>
+<form id="activationForm" hidden>
+<div class="field"><label for="newPassword">Criar senha</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required><small>Use pelo menos 8 caracteres.</small></div>
+<div class="field"><label for="confirmPassword">Confirmar senha</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+<button class="btn btn-primary btn-wide" id="activateButton" type="submit">Ativar acesso e abrir painel</button>
+</form>
+<p class="form-message" id="activationMessage" role="status">Validando seu convite...</p>
+<a class="text-link" id="backLink" href="index.html">Voltar ao site</a>
+</section>
+</main>
+</body></html>
