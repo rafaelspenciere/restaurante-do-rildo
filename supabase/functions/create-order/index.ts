@@ -20,7 +20,7 @@ Deno.serve(async req=>{
     const body=await req.json(),items=Array.isArray(body.items)?body.items:[],type=body.order_type,method=body.payment_method;
     const {data:storeSetting,error:storeError}=await admin.from("store_settings").select("setting_value").eq("setting_key","store_open").maybeSingle();
     if(storeError){console.error("Store status lookup failed:",storeError);return reply(req,{error:"Não foi possível confirmar se a loja está aberta. Tente novamente."},503);}
-    if(storeSetting?.setting_value?.open===false)return reply(req,{error:"A loja está fechada no momento e não está aceitando pedidos. Volte quando estivermos abertos."},403);
+    if(storeSetting?.setting_value?.open!==true)return reply(req,{error:"A loja está fechada ou indisponível no momento e não está aceitando pedidos. Volte quando estivermos abertos."},403);
     if(!items.length||items.length>30)return reply(req,{error:"Carrinho vazio ou com itens demais."},400);
     if(!["delivery","pickup"].includes(type)||!["pix","card"].includes(method))return reply(req,{error:"Dados do pedido inválidos."},400);
     if(type==="delivery"&&(typeof body.delivery_address!=="string"||body.delivery_address.trim().length<8))return reply(req,{error:"Informe um endereço completo para entrega."},400);
