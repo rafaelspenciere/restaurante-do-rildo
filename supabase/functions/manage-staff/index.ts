@@ -17,7 +17,7 @@ Deno.serve(async req=>{
   if(body.action==="invite"){
    const email=String(body.email??"").trim().toLowerCase(),name=String(body.name??"").trim();
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||name.length<2)return reply({error:"Informe nome e e-mail válidos."},400);
-   const {data,error}=await admin.auth.admin.inviteUserByEmail(email,{data:{full_name:name},redirectTo:(Deno.env.get("SITE_URL")??"https://restaurantedorildo.com.br").replace(/\\/$/,"")+"/minha-conta.html"});
+   const {data,error}=await admin.auth.admin.inviteUserByEmail(email,{data:{full_name:name},redirectTo:(Deno.env.get("SITE_URL")??"https://restaurantedorildo.com.br")+"/minha-conta.html"});
    if(error)throw error;
    const {error:profileError}=await admin.from("profiles").upsert({id:data.user.id,full_name:name,role:"employee"},{onConflict:"id"});
    if(profileError)throw profileError;
