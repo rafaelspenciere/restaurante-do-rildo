@@ -8,3 +8,6 @@ verify_jwt = true
 
 [functions.mercadopago-webhook]
 verify_jwt = false
+
+[functions.register-customer]
+verify_jwt = false
