@@ -19,7 +19,11 @@ Deno.serve(async req=>{
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||name.length<2)return reply({error:"Informe nome e e-mail válidos."},400);
    const resendKey=Deno.env.get("RESEND_API_KEY");
    if(!resendKey)return reply({error:"O envio de convites ainda não está configurado. Configure RESEND_API_KEY no Supabase."},503);
-   const {data,error}=await admin.auth.admin.generateLink({type:"invite",email,options:{data:{full_name:name},redirectTo:(Deno.env.get("SITE_URL")??"https://restaurantedorildo.com.br")+"/ativar-funcionario.html"}});
+   const {data:usersData,error:listError}=await admin.auth.admin.listUsers({page:1,perPage:1000});
+   if(listError)throw listError;
+   const existingUser=usersData.users.find(item=>item.email?.toLowerCase()===email);
+   const linkType=existingUser?"magiclink":"invite";
+   const {data,error}=await admin.auth.admin.generateLink({type:linkType,email,options:{data:{full_name:name},redirectTo:(Deno.env.get("SITE_URL")??"https://restaurantedorildo.com.br")+"/ativar-funcionario.html"}});
    if(error)throw error;
    const inviteUrl=data?.properties?.action_link;
    if(!data?.user?.id||!inviteUrl)throw new Error("O Supabase não conseguiu gerar o link de convite.");
