@@ -17,10 +17,30 @@ Deno.serve(async req=>{
   if(body.action==="invite"){
    const email=String(body.email??"").trim().toLowerCase(),name=String(body.name??"").trim();
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||name.length<2)return reply({error:"Informe nome e e-mail válidos."},400);
-   const {data,error}=await admin.auth.admin.inviteUserByEmail(email,{data:{full_name:name},redirectTo:(Deno.env.get("SITE_URL")??"https://restaurantedorildo.com.br")+"/minha-conta.html"});
+   const resendKey=Deno.env.get("RESEND_API_KEY");
+   if(!resendKey)return reply({error:"O envio de convites ainda não está configurado. Configure RESEND_API_KEY no Supabase."},503);
+   const {data,error}=await admin.auth.admin.generateLink({type:"invite",email,options:{data:{full_name:name},redirectTo:(Deno.env.get("SITE_URL")??"https://restaurantedorildo.com.br")+"/minha-conta.html"}});
    if(error)throw error;
+   const inviteUrl=data?.properties?.action_link;
+   if(!data?.user?.id||!inviteUrl)throw new Error("O Supabase não conseguiu gerar o link de convite.");
    const {error:profileError}=await admin.from("profiles").upsert({id:data.user.id,full_name:name,role:"employee"},{onConflict:"id"});
    if(profileError)throw profileError;
+   const emailResponse=await fetch("https://api.resend.com/emails",{
+    method:"POST",
+    headers:{"Authorization":"Bearer "+resendKey,"Content-Type":"application/json"},
+    body:JSON.stringify({
+     from:"Restaurante do Rildo <pedidos@auth.restaurantedorildo.com.br>",
+     to:[email],
+     template:{id:"676a055a-d3c9-46a8-abca-f01ede6512c8",variables:{EMPLOYEE_NAME:name,INVITE_URL:inviteUrl}}
+    })
+   });
+   if(!emailResponse.ok){
+    const details=await emailResponse.text();
+    await admin.from("profiles").delete().eq("id",data.user.id);
+    await admin.auth.admin.deleteUser(data.user.id);
+    console.error("Resend convite:",details);
+    return reply({error:"Não foi possível enviar o convite por email. Confira a configuração do Resend e tente novamente."},502);
+   }
    return reply({message:"Convite enviado para "+email+"."});
   }
   if(body.action==="revoke"){
