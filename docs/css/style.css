@@ -46,3 +46,12 @@ footer{background:linear-gradient(135deg,#211d1a,#34231e)}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step-card{position:relative;background:#fffaf5;border:1px solid #f0e6dc;border-radius:16px;padding:25px;min-height:190px;transition:transform .2s,box-shadow .2s}.step-card:hover{transform:translateY(-5px);box-shadow:0 16px 38px rgba(53,30,18,.08)}.step-number{position:absolute;right:20px;top:17px;font:800 12px Outfit;color:#c8b6a7}.step-icon{width:48px;height:48px;display:grid;place-items:center;background:#fff0e3;border-radius:14px;font-size:23px}.step-card h3{font:700 17px Outfit;margin:17px 0 8px}.step-card p{font-size:12px;line-height:1.7;color:#81766e;margin:0}
 .faq-section{max-width:1320px;margin:0 auto;padding:78px max(8vw,30px);display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}.faq-section h2 span{color:var(--orange)}.faq-list{display:grid;gap:10px}.faq-list details{background:#fff;border:1px solid #eee5dc;border-radius:11px;padding:17px 19px}.faq-list summary{cursor:pointer;list-style:none;font-size:13px;font-weight:800;display:flex;justify-content:space-between;gap:15px}.faq-list summary:after{content:"+";font-size:19px;color:var(--red);line-height:1}.faq-list details[open] summary:after{content:"−"}.faq-list details p{font-size:12px;color:#81766e;line-height:1.7;margin:13px 0 0}
 @media(max-width:760px){.experience-section{padding:55px 20px}.steps-grid{grid-template-columns:1fr}.step-card{min-height:0}.faq-section{padding:55px 20px;grid-template-columns:1fr;gap:20px}}
+
+/* Produtos sem estoque: permanecem visíveis, mas não podem ser adicionados */
+.product-card.product-unavailable{filter:grayscale(.78);opacity:.72;box-shadow:none}
+.product-card.product-unavailable:hover{transform:none;box-shadow:none}
+.product-card.product-unavailable .product-photo img{filter:brightness(.58) grayscale(.7)}
+.product-card.product-unavailable .product-tag{opacity:.65}
+.product-stock-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(25,20,17,.38);color:#fff;font:800 17px Outfit,sans-serif;letter-spacing:2px;text-shadow:0 2px 8px #000;z-index:2}
+.add-btn:disabled{width:auto;min-width:104px;height:35px;padding:0 12px;border:1px solid #d9d0c8;border-radius:9px;background:#e8e3de;color:#70675f;font-size:10px;font-weight:800;cursor:not-allowed;opacity:1;white-space:nowrap;box-shadow:none}
+.add-btn:disabled:hover{transform:none;background:#e8e3de;color:#70675f}
