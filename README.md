@@ -5,7 +5,8 @@ Projeto com frontend HTML/CSS/JavaScript publicado em GitHub Pages e backend no 
 ## Estrutura
 
 - `docs/`: site público, conta do cliente e painel restrito.
-- `supabase/functions/create-order`: valida produtos e valores no servidor e cria checkout.
+- `supabase/functions/register-customer`: cria a conta do cliente e envia o link de confirmação por e-mail usando Resend.
+- `supabase/functions/create-order`: valida produtos, disponibilidade da loja e valores no servidor e cria checkout.
 - `supabase/functions/mercadopago-webhook`: confirma pagamentos consultando a API do Mercado Pago.
 - `supabase/functions/manage-staff`: convite e remoção de acesso de funcionários, apenas pelo administrador.
 
@@ -19,12 +20,12 @@ HTML, CSS, JavaScript, Supabase Auth, PostgreSQL, Supabase Realtime, Supabase Ed
 2. Em Authentication > URL Configuration, inclua a URL pública do GitHub Pages nas Redirect URLs.
 3. Configure os segredos das Edge Functions (não coloque tokens no frontend):
    - `MERCADOPAGO_ACCESS_TOKEN`: Access Token de produção da aplicação do Mercado Pago.
-   - `SITE_URL`: URL HTTPS completa do site, incluindo o caminho do repositório, por exemplo `https://rafaelspenciere.github.io/restaurante-do-rildo`.
+   - `SITE_URL`: URL HTTPS completa do site, `https://restaurantedorildo.com.br`.
 4. Faça deploy das funções com Supabase CLI:
    ```bash
    npx supabase login
    npx supabase link --project-ref gqkkcnouhzhktdsonecg
-   npx supabase secrets set MERCADOPAGO_ACCESS_TOKEN=SEU_ACCESS_TOKEN SITE_URL=https://rafaelspenciere.github.io/restaurante-do-rildo
+   npx supabase secrets set MERCADOPAGO_ACCESS_TOKEN=SEU_ACCESS_TOKEN SITE_URL=https://restaurantedorildo.com.br
    npx supabase functions deploy create-order
    npx supabase functions deploy manage-staff
    npx supabase functions deploy mercadopago-webhook --no-verify-jwt
