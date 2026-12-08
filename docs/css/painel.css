@@ -20,3 +20,28 @@
 #panelForgot{display:block;margin:14px auto 0;border:0;background:none;color:#a9271d;font-size:11px;font-weight:800;cursor:pointer}
 .portal-header .header-actions{display:flex;align-items:center;gap:10px}
 .portal-header .header-actions a[hidden]{display:none}
+
+/* Arquivo mensal de vendas */
+.archive-layout{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.archive-month-list{display:grid;gap:10px}
+.archive-month{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:16px;background:#fff;border:1px solid #eee5dc;border-radius:14px;cursor:pointer;box-shadow:0 7px 22px rgba(53,30,18,.035)}
+.archive-month:hover,.archive-month.selected{border-color:#d99b73;background:#fff8f1}
+.archive-month-icon{width:42px;height:42px;display:grid;place-items:center;background:#fff0e3;border-radius:12px;color:#a9271d;font-size:22px}
+.archive-month-info{flex:1;min-width:0}
+.archive-month-info b,.archive-month-info small{display:block}
+.archive-month-info b{font:700 14px Outfit;color:#2b211b}
+.archive-month-info small{font-size:10px;color:#897d73;margin-top:4px}
+.archive-month strong{font:800 13px Outfit;color:#a9271d;white-space:nowrap}
+.archive-chevron{font-size:22px;color:#a99a8e}
+.archive-detail{min-width:0;background:#fff;border:1px solid #eee5dc;border-radius:16px;padding:20px;box-shadow:0 7px 22px rgba(53,30,18,.035)}
+.archive-detail>h3{font:700 19px Outfit;margin:2px 0 15px}
+.archive-day{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 13px;margin:8px 0;border:1px solid #eee5dc;border-radius:11px;background:#fffdfa;cursor:pointer}
+.archive-day:hover,.archive-day.selected{background:#fff4e9;border-color:#e6b18b}
+.archive-day>span:first-child{flex:1}
+.archive-day b,.archive-day small{display:block}
+.archive-day b{font-size:12px}
+.archive-day small{font-size:10px;color:#897d73;margin-top:4px}
+.archive-day strong{font:800 13px Outfit;color:#a9271d}
+.archive-day>span:last-child{font-size:10px;font-weight:800;color:#a9271d;white-space:nowrap}
+#archiveOrders{margin-top:16px}
+@media(max-width:760px){.archive-layout{grid-template-columns:1fr}.archive-detail{padding:15px}.archive-day{gap:8px}.archive-day>span:last-child{font-size:9px}}
