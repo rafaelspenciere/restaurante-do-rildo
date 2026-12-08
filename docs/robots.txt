@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /painel.html
+Disallow: /cozinha.html
+Disallow: /minha-conta.html
+Disallow: /ativar-funcionario.html
+
+Sitemap: https://restaurantedorildo.com.br/sitemap.xml
