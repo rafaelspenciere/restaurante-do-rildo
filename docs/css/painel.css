@@ -60,3 +60,7 @@
 .cash-archive .product-admin-row>div:last-child{text-align:right}
 .product-search{width:100%;margin:14px 0;padding:12px 14px;border:1px solid #e7ddd4;border-radius:9px;background:#fff}
 @media(max-width:600px){.cash-archive .product-admin-row{align-items:flex-start;flex-direction:column}.cash-archive .product-admin-row>div:last-child{text-align:left}}
+
+/* Configuração independente de delivery no painel */
+#deliveryStatusCard{cursor:pointer;}
+#deliveryStatusCard:focus-visible{outline:3px solid var(--accent,#b84b2b);outline-offset:3px;}
