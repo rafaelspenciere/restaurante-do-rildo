@@ -17,12 +17,12 @@ Deno.serve(async req=>{
   if(userError||!user?.email)return reply(req,{error:"Sessão inválida. Entre novamente."},401);
   const admin=createClient(url,service);let orderId:string|null=null;
   try{
-    const body=await req.json(),items=Array.isArray(body.items)?body.items:[],type=body.order_type,method=body.payment_method;
+    const body=await req.json(),items=Array.isArray(body.items)?body.items:[],type=body.order_type,method=body.payment_method,deliveryPoint=body.delivery_point;
     const {data:storeSetting,error:storeError}=await admin.from("store_settings").select("setting_value").eq("setting_key","store_open").maybeSingle();
-    if(storeError){console.error("Store status lookup failed:",storeError);return reply(req,{error:"Não foi possível confirmar se a loja está aberta. Tente novamente."},503);}
+    if(storeError){console.error("Store status lookup failed:",storeError);return reply(req,{error:"Não foi possível confirmar se a loja está aberta. Tente novamente."},503);}const {data:deliverySetting,error:deliveryError}=await admin.from("store_settings").select("setting_value").eq("setting_key","delivery_enabled").maybeSingle();if(deliveryError)return reply(req,{error:"Não foi possível confirmar a disponibilidade do delivery. Tente novamente."},503);const deliveryEnabled=deliverySetting?.setting_value?.enabled===true;
     if(storeSetting?.setting_value?.open!==true)return reply(req,{error:"A loja está fechada ou indisponível no momento e não está aceitando pedidos. Volte quando estivermos abertos."},403);
     if(!items.length||items.length>30)return reply(req,{error:"Carrinho vazio ou com itens demais."},400);
-    if(!["delivery","pickup"].includes(type)||!["pix","card"].includes(method))return reply(req,{error:"Dados do pedido inválidos."},400);
+    if(!["delivery","pickup","hapvida"].includes(type)||!["pix","card"].includes(method))return reply(req,{error:"Dados do pedido inválidos."},400);if(type==="delivery"&&!deliveryEnabled)return reply(req,{error:"O delivery está temporariamente desativado. Escolha retirada na loja ou Hapvida."},403);if(type==="hapvida"&&!["entrada_1","entrada_2"].includes(deliveryPoint))return reply(req,{error:"Escolha uma entrada válida da Hapvida."},400);
     if(type==="delivery"&&(typeof body.delivery_address!=="string"||body.delivery_address.trim().length<8))return reply(req,{error:"Informe um endereço completo para entrega."},400);
     const qty=new Map<string,number>();
     for(const item of items){if(typeof item.product_id!=="string"||!Number.isInteger(item.quantity)||item.quantity<1||item.quantity>20)return reply(req,{error:"Um item do carrinho é inválido."},400);qty.set(item.product_id,(qty.get(item.product_id)??0)+item.quantity)}
@@ -32,7 +32,7 @@ Deno.serve(async req=>{
     const rows=ids.map(id=>{const p=map.get(id)!,quantity=qty.get(id)!,unit=Number(p.price);return{product_id:id,product_name:p.name,quantity,unit_price:unit,subtotal:Number((unit*quantity).toFixed(2))}});
     const total=Number(rows.reduce((s,x)=>s+x.subtotal,0).toFixed(2));if(total<=0)return reply(req,{error:"Valor do pedido inválido."},400);
     const {data:profile}=await admin.from("profiles").select("full_name").eq("id",user.id).maybeSingle();
-    const {data:order,error:orderError}=await admin.from("orders").insert({customer_id:user.id,order_type:type,delivery_address:type==="delivery"?body.delivery_address.trim():null,notes:typeof body.notes==="string"?body.notes.slice(0,500):null,total,status:"pending"}).select("id,order_number,total").single();
+    const {data:order,error:orderError}=await admin.from("orders").insert({customer_id:user.id,order_type:type,delivery_address:type==="delivery"?body.delivery_address.trim():null,delivery_point:type==="hapvida"?deliveryPoint:null,notes:typeof body.notes==="string"?body.notes.slice(0,500):null,total,status:"pending"}).select("id,order_number,total").single();
     if(orderError)throw orderError;orderId=order.id;
     const {error:itemError}=await admin.from("order_items").insert(rows.map(x=>({...x,order_id:order.id})));if(itemError)throw itemError;
     const site=(Deno.env.get("SITE_URL")??req.headers.get("origin")??"").replace(/\/$/,"");
